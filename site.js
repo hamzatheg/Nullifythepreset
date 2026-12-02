@@ -1,48 +1,118 @@
-/* Nullify the Preset — shared behaviour (every page loads this). */
 (function () {
-  // ── First-touch source (ad or link that brought the visitor), kept for this tab only ──
+  // Retain the first link or ad that brought this tab to the site.
+  const sourceKey = 'ntp_src';
+  const query = new URLSearchParams(location.search);
+  let source = {
+    source: query.get('utm_source') || '',
+    medium: query.get('utm_medium') || '',
+    campaign: query.get('utm_campaign') || '',
+    content: query.get('utm_content') || '',
+    referrer: document.referrer && !document.referrer.includes(location.hostname) ? document.referrer : '',
+    landing: location.pathname
+  };
   try {
-    if (!sessionStorage.getItem('ntp_src')) {
-      const q = new URLSearchParams(location.search);
-      const ref = document.referrer && !document.referrer.includes(location.hostname) ? document.referrer : '';
-      sessionStorage.setItem('ntp_src', JSON.stringify({
-        source: q.get('utm_source') || '', medium: q.get('utm_medium') || '',
-        campaign: q.get('utm_campaign') || '', content: q.get('utm_content') || '',
-        referrer: ref, landing: location.pathname,
-      }));
+    const saved = sessionStorage.getItem(sourceKey);
+    if (saved) {
+      source = JSON.parse(saved) || source;
+    } else {
+      sessionStorage.setItem(sourceKey, JSON.stringify(source));
     }
-  } catch (e) { /* storage unavailable: applications still send, just without a source */ }
-
-  // ── Questions: on phones each answer opens and closes ──
-  const phone = matchMedia('(max-width: 719px)');
-  const toggles = [...document.querySelectorAll('.qa-toggle')];
-  function syncToggles() {
-    toggles.forEach((b) => {
-      if (phone.matches) b.setAttribute('aria-expanded', b.closest('.qa-row').classList.contains('open') ? 'true' : 'false');
-      else b.removeAttribute('aria-expanded');
-    });
-  }
-  toggles.forEach((b) => b.addEventListener('click', () => {
-    if (!phone.matches) return;
-    b.closest('.qa-row').classList.toggle('open');
-    syncToggles();
-  }));
-  if (phone.addEventListener) phone.addEventListener('change', syncToggles);
-  syncToggles();
-
-  // ── Phones: a slim apply bar, shown only while no other apply button or the footer is on screen ──
-  const bar = document.getElementById('mobileCta');
-  if (bar && 'IntersectionObserver' in window) {
-    const onScreen = new Set();
-    const update = () => bar.classList.toggle('show', window.scrollY > window.innerHeight * 0.6 && onScreen.size === 0);
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
-      update();
-    });
-    document.querySelectorAll('main .btn, .site-footer').forEach((el) => io.observe(el));
-    addEventListener('scroll', update, { passive: true });
+  } catch {
+    // The form still works when browser storage is unavailable.
   }
 
-  // ── Footer year ──
-  document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+  const form = document.getElementById('applicationForm');
+  if (!form) return;
+
+  const decision = form.elements.decision;
+  const figures = form.elements.rough_figures;
+  const email = form.elements.email;
+  const optOut = form.elements.keep_case_out_of_ai_tools;
+  const controls = form.querySelector('fieldset');
+  const button = form.querySelector('[type="submit"]');
+  const buttonLabel = button.textContent;
+  const error = document.getElementById('form-error');
+  const draftKey = 'ntp_draft';
+
+  try {
+    const draft = JSON.parse(localStorage.getItem(draftKey)) || {};
+    decision.value = draft.decision || '';
+    figures.value = draft.rough_figures || '';
+    email.value = draft.email || '';
+    optOut.checked = draft.keep_case_out_of_ai_tools === true;
+  } catch {
+    // An unavailable or unreadable draft does not block a new request.
+  }
+
+  form.addEventListener('input', () => {
+    decision.setCustomValidity('');
+    error.hidden = true;
+    try {
+      localStorage.setItem(draftKey, JSON.stringify({
+        decision: decision.value,
+        rough_figures: figures.value,
+        email: email.value,
+        keep_case_out_of_ai_tools: optOut.checked
+      }));
+    } catch {
+      // The visitor can still send the form without a local draft.
+    }
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (controls.disabled) return;
+    if (!decision.value.trim()) {
+      decision.setCustomValidity("Please enter the decision you're weighing.");
+      decision.reportValidity();
+      return;
+    }
+
+    const sourceLabel = source.source || (source.referrer || '').replace(/^https?:\/\//, '').split('/')[0] || 'direct';
+    const payload = {
+      ...Object.fromEntries(new FormData(form)),
+      subject: form.elements.subject.value + ' [' + sourceLabel + ']',
+      decision: decision.value.trim(),
+      rough_figures: figures.value.trim(),
+      email: email.value.trim(),
+      replyto: email.value.trim(),
+      keep_case_out_of_ai_tools: optOut.checked ? 'Yes' : 'No',
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || '',
+      source: source.source || '',
+      medium: source.medium || '',
+      campaign: source.campaign || '',
+      ad: source.content || '',
+      referrer: source.referrer || '',
+      landing_page: source.landing || ''
+    };
+
+    controls.disabled = true;
+    error.hidden = true;
+    button.textContent = 'Sending…';
+    form.setAttribute('aria-busy', 'true');
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== true) throw new Error('Submission failed');
+    } catch {
+      error.hidden = false;
+      controls.disabled = false;
+      button.textContent = buttonLabel;
+      button.focus();
+      return;
+    } finally {
+      form.removeAttribute('aria-busy');
+    }
+
+    form.reset();
+    try { localStorage.removeItem(draftKey); } catch { /* Storage is optional. */ }
+    form.hidden = true;
+    document.getElementById('form-success').hidden = false;
+    document.getElementById('success-title').focus();
+    if (typeof window.rdt === 'function') window.rdt('track', 'Lead');
+  });
 })();

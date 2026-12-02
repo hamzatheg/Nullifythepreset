@@ -1,118 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0F2B22">
-<title>Nullify the Preset · You already know why you do it</title>
-<meta name="description" content="Psychological consulting, in writing, for patterns you understand and still repeat. The first review is free.">
-<script>document.documentElement.classList.add('js');</script>
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://nullifythepreset.com/">
-<meta property="og:title" content="You already know why you do it">
-<meta property="og:description" content="Write to me about the pattern you understand and still repeat. I send a written breakdown of what keeps it going within 24 hours. The first one is free.">
-<meta name="twitter:card" content="summary">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
-<style>
-
-/* ─── Opening ─── */
-.hero { padding-top: clamp(44px, 7vw, 96px); padding-bottom: clamp(72px, 9vw, 128px); }
-.hero h1 { font-size: clamp(3.3rem, 8.8vw, 8.6rem); line-height: 0.9; letter-spacing: -0.032em; }
-@media (max-width: 899px) { .hero h1 br { display: none; } }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: clamp(36px, 5vw, 64px); }
-@media (min-width: 960px) {
-  .hero-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(48px, 6vw, 96px); align-items: start; }
-  .hero-grid .draft { grid-column: 2; grid-row: 1; }
-  .hero-grid .hero-copy { grid-column: 1; grid-row: 1; }
-}
-.vignettes { border-top: 1px solid var(--line-dark); max-width: 34rem; }
-.vignettes p { margin: 0; padding-block: 13px; border-bottom: 1px solid var(--line-dark); }
-.offer { margin-top: 26px; max-width: 33rem; font-size: clamp(1.12rem, 0.5vw + 1rem, 1.28rem); line-height: 1.5; }
-.offer strong { font-weight: 500; }
-
-/* The draft that never gets sent */
-.draft {
-  width: 100%; max-width: 30rem; justify-self: end;
-  background: var(--paper); color: var(--ink); color-scheme: light;
-  padding: 20px 24px 16px;
-  box-shadow: 0 48px 80px -44px rgba(0, 0, 0, 0.7);
-}
-@media (max-width: 959px) { .draft { justify-self: start; } }
-@media (max-width: 719px) {
-  .hero { padding-top: 30px; padding-bottom: 60px; }
-  .hero h1 { font-size: clamp(2.9rem, 13.6vw, 3.7rem); line-height: 0.92; }
-  .hero-grid { gap: 34px; margin-top: 28px; }
-  .draft { padding: 16px 18px 14px; }
-  .draft-text { font-size: 1.04rem; padding-block: 14px; }
-  .vignettes p { padding-block: 12px; }
-  .offer { font-size: 1.12rem; }
-}
-.draft-top, .draft-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.82rem; color: var(--ink-muted); }
-.draft-top { padding-bottom: 12px; border-bottom: 1px solid var(--line-light); }
-.draft-top b { color: var(--ink); font-weight: 600; }
-.draft-text { margin: 0; min-height: 7.6em; padding-block: 16px; font-size: 1.1rem; line-height: 1.55; color: var(--ink); }
-.caret { display: inline-block; width: 2px; height: 1.15em; margin-left: 1px; vertical-align: -0.2em; background: var(--brass-ink); animation: blink 1.05s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.draft-foot { padding-top: 12px; border-top: 1px solid var(--line-light); }
-.draft-foot b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
-.draft-send { font-weight: 600; color: #A0957F; border: 1px solid var(--line-light); padding: 5px 13px; }
-
-/* ─── Why it keeps running ─── */
-.why h2 { max-width: 17em; }
-.why-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; margin-top: clamp(44px, 6vw, 72px); align-items: center; }
-@media (min-width: 960px) { .why-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(48px, 6vw, 96px); } }
-.loop { width: min(100%, 420px); margin-inline: auto; }
-@media (max-width: 719px) { .loop { width: min(100%, 330px); } .why-grid { gap: 36px; margin-top: 36px; } .count { font-size: 1.65rem; } .pull { font-size: 2.7rem; margin-top: 56px; } }
-.loop svg { width: 100%; height: auto; overflow: visible; }
-.loop .ring { fill: none; stroke: var(--ink); stroke-width: 1; }
-.loop .chev { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-.loop .node { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
-.loop .lbl { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 18px; fill: var(--ink); }
-.loop .runner { fill: var(--brass-ink); }
-.loop .orbit { transform-box: view-box; transform-origin: 50% 50%; animation: orbit 14s linear infinite; }
-@keyframes orbit { to { transform: rotate(360deg); } }
-.count { font-family: var(--serif); font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.18; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 0.9em; }
-.pull { margin-top: clamp(56px, 8vw, 112px); margin-bottom: 0; font-family: var(--display); font-size: clamp(2.2rem, 5.8vw, 5.2rem); line-height: 1.02; letter-spacing: -0.022em; color: var(--ink); max-width: 14em; text-wrap: balance; }
-.pull em { color: var(--brass-ink); }
-.after-pull { margin-top: clamp(28px, 4vw, 44px); }
-@media (min-width: 960px) { .after-pull { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(48px, 6vw, 96px); } .after-pull p { grid-column: 2; } }
-
-/* ─── Free review ─── */
-.review h2 { max-width: 15em; margin-bottom: clamp(40px, 5vw, 64px); }
-
-/* ─── Money ─── */
-.money-title { max-width: 16em; margin-bottom: clamp(36px, 5vw, 60px); }
-.money { max-width: 40rem; }
-
-/* ─── Who I am ─── */
-.about { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-areas: "photo head" "text text"; column-gap: 20px; row-gap: 26px; align-items: end; }
-.portrait { grid-area: photo; width: 100%; background: var(--green-soft); }
-.about-head { grid-area: head; }
-.about-text { grid-area: text; }
-.about-head h2 { margin: 0; }
-@media (min-width: 900px) {
-  .about { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "photo head" "photo text"; column-gap: clamp(48px, 6vw, 96px); row-gap: 0; align-items: start; align-content: center; }
-  .portrait { width: min(100%, 420px); align-self: center; }
-  .about-head { align-self: end; margin-bottom: 26px; }
-}
-.portrait img { width: 100%; filter: grayscale(1) contrast(1.06); }
-.about .lead { margin-bottom: 1em; }
-
-/* ─── Questions ─── */
-.faq h2 { margin-bottom: clamp(32px, 4vw, 52px); }
-
-/* ─── Closing ─── */
-.closing h2 { font-family: var(--display); font-weight: 400; font-size: clamp(3rem, 8.6vw, 7.8rem); line-height: 0.92; letter-spacing: -0.03em; }
-.closing .body { margin-top: 28px; max-width: 34rem; font-size: 1.15rem; }
-.closing .after { margin-top: 40px; font-size: 0.97rem; }
-.closing .after p { margin-bottom: 0.4em; }
-.closing .after a { overflow-wrap: anywhere; }
-
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f5">
+  <title>Nullify the Preset · Check what your open decision costs</title>
+  <meta name="description" content="Send one business decision you're weighing. Free first read in 24 hours, then $150 for a written recommendation with the strongest case against it. Refund if it isn't useful.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nullifythepreset.com/">
+  <meta property="og:title" content="Nullify the Preset · Check what your open decision costs">
+  <meta property="og:description" content="Send one business decision you're weighing. Free first read in 24 hours, then $150 for a written recommendation with the strongest case against it. Refund if it isn't useful.">
+  <meta name="twitter:card" content="summary">
+  <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
 <!-- Reddit Pixel -->
 <script>
 !function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js?pixel_id=a2_k1x84lyjpc01",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);rdt('init','a2_k1x84lyjpc01');rdt('track', 'PageVisit');
@@ -121,277 +22,199 @@
 <!-- End Reddit Pixel -->
 </head>
 <body>
-
-<header class="site-header">
-  <div class="container">
-    <a class="wordmark" href="index.html">Nullify the Preset</a>
-    <nav class="site-nav" aria-label="Site">
-      <a href="essays.html">Essays</a>
-      <a href="ongoing.html" class="wide-only">The ongoing work</a>
-      <a href="apply.html" class="btn btn--small">Apply</a>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-
-  <!-- OPENING -->
-  <section class="hero night">
-    <div class="container">
-      <p class="runhead">Psychological consulting, in writing</p>
-      <h1>You already <em>know</em><br> why you do it.</h1>
-      <div class="hero-grid">
-        <div class="draft" aria-hidden="true">
-          <div class="draft-top"><b>Draft</b><span>Last edited 2 days ago</span></div>
-          <p class="draft-text"><span id="draftText">Hey, sorry it took me so long to get back to you. I’ve been thinking about what you said and</span><span class="caret"></span></p>
-          <div class="draft-foot"><span>Rewritten <b id="draftCount">31</b> times</span><span class="draft-send">Send</span></div>
-        </div>
-        <div class="hero-copy">
-          <div class="vignettes">
-            <p>A message you’ve been replying to in your head for the past two days.</p>
-            <p>A decision you made on Tuesday and went back to on Thursday. No new information.</p>
-            <p>You could describe to a stranger what it is and what triggers it, and it still happened this week.</p>
-          </div>
-          <p class="offer"><strong>I read what you have to say about it and send you a written breakdown of what keeps it going, within 24 hours.</strong> The first one is free.</p>
-          <div class="cta-row">
-            <a href="apply.html" class="btn">Apply for a free review</a>
-            <span class="cta-note">Free · No card · Answer within 24 hours</span>
-          </div>
-        </div>
-      </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="index.html">Nullify <i>the</i> Preset</a>
+      <nav aria-label="Primary">
+        <a href="#example" class="nav-example">Example</a>
+        <a href="essays.html">Essays</a>
+        <a href="#apply" class="nav-apply">First read <span aria-hidden="true">↓</span></a>
+      </nav>
     </div>
-  </section>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <p class="eyebrow"><span>Written decision coaching for service business owners</span></p>
+      <h1 id="headline">Before you give this decision another week, <em>check what the last one cost.</em></h1>
+      <div class="hero-bottom">
+        <div class="hero-offer">
+          <p>Send me the choice you're weighing. You get a free first read within 24 hours. For <span class="amount">$150</span> I tell you in writing which option I'd choose and why, with the strongest case against it.</p>
+          <a class="btn" href="#apply">Get my free first read <span class="arrow" aria-hidden="true">↓</span></a>
+          <p class="microcopy">Free, no card. The full brief is $150, refunded if it isn't useful.</p>
+        </div>
+        <nav class="contents" aria-label="On this page">
+          <p class="small-label">On this page</p>
+          <a href="#example">The example <span aria-hidden="true">↓</span></a>
+          <a href="#brief">What you get <span aria-hidden="true">↓</span></a>
+          <a href="#how">How it works <span aria-hidden="true">↓</span></a>
+        </nav>
+      </div>
+    </section>
 
-  <!-- WHY IT KEEPS RUNNING -->
-  <section class="section paper why">
-    <div class="container">
-      <p class="runhead">Why it keeps running</p>
-      <h2>From the inside it feels like thinking. Most of that time you are trying to protect yourself.</h2>
-      <div class="why-grid">
-        <figure class="loop">
-          <svg viewBox="0 0 400 400" role="img" aria-labelledby="loopTitle">
-            <title id="loopTitle">The loop: trigger, self-protection, rationalization, re-triggering, and back to the trigger.</title>
-            <circle class="ring" cx="200" cy="200" r="150"/>
-            <path class="chev" d="M-5 -6 L1 0 L-5 6" transform="translate(306.07 93.93) rotate(45)"/>
-            <path class="chev" d="M-5 -6 L1 0 L-5 6" transform="translate(306.07 306.07) rotate(135)"/>
-            <path class="chev" d="M-5 -6 L1 0 L-5 6" transform="translate(93.93 306.07) rotate(225)"/>
-            <path class="chev" d="M-5 -6 L1 0 L-5 6" transform="translate(93.93 93.93) rotate(315)"/>
-            <circle class="node" cx="200" cy="50" r="6"/>
-            <circle class="node" cx="350" cy="200" r="6"/>
-            <circle class="node" cx="200" cy="350" r="6"/>
-            <circle class="node" cx="50" cy="200" r="6"/>
-            <text class="lbl" x="200" y="88" text-anchor="middle">Trigger</text>
-            <text class="lbl" x="334" y="206" text-anchor="end">Self-protection</text>
-            <text class="lbl" x="200" y="326" text-anchor="middle">Rationalization</text>
-            <text class="lbl" x="66" y="206" text-anchor="start">Re-triggering</text>
-            <g class="orbit"><circle class="runner" cx="200" cy="50" r="5"/></g>
-          </svg>
-        </figure>
-        <div class="prose">
-          <p class="count">If you understood this two years ago and it has happened a few times a week since, that is a few hundred times.</p>
-          <p>Every time, you come out with one more reason to wait or one more version of what to say.</p>
-          <p>You’ll know the difference by what you walk away with. If you were thinking, you have something to act on or test. If you were protecting yourself, you have one more thing to do first.</p>
-          <p>That’s why you haven’t been able to work this out on your own. You’re protecting yourself, so you already know which explanations to throw out. Advice from a coach or a book gets thrown out the same way.</p>
+    <section class="section cost" id="cost" aria-labelledby="cost-title">
+      <div class="wrap split">
+        <h2 id="cost-title">What the last week cost you</h2>
+        <div class="reading">
+          <p>If a client's extra requests cost you <span class="amount">$250</span> a week in freelance help, four weeks adds <span class="amount">$1,000</span> to the cost of serving that account.</p>
+          <p class="question">How much of that did your fee cover?</p>
+          <p>If the contract renews on Friday and the question waits until Monday, you're deciding about next month. This month is already committed.</p>
+          <p class="hire">If you're weighing a hire, think about last week.</p>
+          <p class="question">How many hours went on work you'd hand over, and what had to wait while you did it?</p>
+          <p>If that cost repeats, it keeps adding up for as long as nothing changes.</p>
         </div>
       </div>
-      <p class="pull">Even <em>“stop overthinking”</em> becomes fresh ammunition.</p>
-      <div class="after-pull">
-        <p class="prose">Someone else can point out the reasons you skip, because they aren’t the one being protected. Once it’s in writing, those reasons stay where you can see them.</p>
-      </div>
-      <div class="cost">
-        <p class="figure-sentence">If one episode takes two hours and it comes three times a week, that is about <span class="big-figure">300</span> <span class="big-figure-cap">hours a year.</span></p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- THE FREE REVIEW -->
-  <section class="section night night--deep review">
-    <div class="container">
-      <p class="runhead">The free review</p>
-      <h2>Ten minutes of writing, a written breakdown within 24 hours</h2>
-      <ol class="steps steps--4">
-        <li class="step">
-          <span class="num">1</span>
-          <h3>You apply</h3>
-          <p>I ask what keeps happening and for one recent example. This should take around ten minutes. I have two further questions, both optional, that help me read it more precisely.</p>
-        </li>
-        <li class="step">
-          <span class="num">2</span>
-          <h3>I read</h3>
-          <p>I read your answers and look for the point where an ordinary trigger escalates into a full episode.</p>
-        </li>
-        <li class="step">
-          <span class="num">3</span>
-          <h3>You get the breakdown</h3>
-          <p>I reply with a written breakdown within 24 hours. It identifies the point where your example escalated and what kept it going once you saw what you were doing. It also tells you what you can leave alone. I send it by email or Signal, and it’s yours to keep.</p>
-        </li>
-        <li class="step">
-          <span class="num">4</span>
-          <h3>We decide</h3>
-          <p>If I think I can help you further, I say so in the breakdown and explain what the ongoing work would involve. If I can’t, you have your breakdown and I will not be in touch again.</p>
-        </li>
-      </ol>
-      <div class="cta-row">
-        <a href="apply.html" class="btn">Apply for a free review</a>
-        <span class="cta-note">Free · No card · Answer within 24 hours</span>
+    <section class="section example" id="example" aria-labelledby="example-title">
+      <div class="wrap">
+        <div class="example-head">
+          <h2 id="example-title">An example: what's free, and what the <span class="amount">$150</span> buys</h2>
+          <p class="example-caption">Illustrative example. Your brief works from your own numbers.</p>
+        </div>
+        <div class="decision">
+          <p class="decision-question">Should you drop a demanding client for a bigger project?</p>
+          <p>The client pays $4,000 a month and costs $1,000 to serve. A one-month project leaves $4,800 and needs the same people.</p>
+        </div>
+        <div class="documents">
+          <article class="first-note">
+            <h3>Free first read</h3>
+            <p>On a one-month view the project wins, $4,800 against $3,000. The open question is month two. Send me your pipeline and the client's renewal terms, and I'll answer it in the brief by Friday.</p>
+          </article>
+          <article class="memo">
+            <h3>From the <span class="amount">$150</span> brief</h3>
+            <dl>
+              <dt>Recommendation:</dt>
+              <dd>Keep the client. Two confirmed months leave you $6,000 after serving costs. The project leaves $4,800 after its own costs, once, and you have nothing booked behind it.</dd>
+              <dt>Strongest case against:</dt>
+              <dd>If the client's extra requests push serving costs above $1,600 a month, the project wins.</dd>
+              <dt>What would change my mind:</dt>
+              <dd>Another booking that leaves you more than $1,200 in month two.</dd>
+              <dt>Next step:</dt>
+              <dd>Ask the new client by Monday whether the start can move far enough to staff both.</dd>
+            </dl>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- IF WE KEEP WORKING -->
-  <section class="section paper">
-    <div class="container">
-      <p class="runhead">If we keep working</p>
-      <h2 class="money-title">$325 a month, with a full refund if the first month wasn’t worth it</h2>
-      <div class="money">
-        <div>
-          <p class="lead">You message me when it starts and I take it apart with you, every time. The aim is that it takes up less of your day and you get out of it faster.</p>
-          <ul class="list" style="margin-top: 1.4em;">
-            <li><strong>Replies when it starts,</strong> Monday to Friday.</li>
-            <li><strong>A longer written breakdown</strong> at the end of week one.</li>
-            <li><strong>A full write-up</strong> at the end of the month.</li>
+    <section class="section" id="brief" aria-labelledby="brief-title">
+      <div class="wrap split">
+        <h2 id="brief-title">What you get for <span class="amount">$150</span></h2>
+        <div class="reading">
+          <p>Every brief opens with my recommendation. It also covers:</p>
+          <ul class="brief-list">
+            <li>The number or assumption your decision turns on</li>
+            <li>The strongest case against my recommendation</li>
+            <li>What would change my mind</li>
+            <li>The next step, with a date</li>
           </ul>
-          <p>Month to month, cancel anytime. If you reach the end of your first month and don’t feel the work was worth what you paid, tell me and I refund the full $325.</p>
-          <p style="margin-top: 1.6em;"><a class="text-link" href="ongoing.html">How the ongoing work goes</a></p>
+          <p>After the brief you can ask one round of questions, then check in up to three times over 14 days. I reply within one working day.</p>
+          <ul class="terms">
+            <li>Delivered by the date we agree, before your deadline. If I can't make it, I say so in the first read.</li>
+            <li>No call, no meeting. A few sentences and estimates are enough.</li>
+            <li>Payment by card, through a link I send once we've agreed what the brief covers and when you'll have it.</li>
+            <li class="refund"><strong>Not useful?</strong> Reply "refund" within 7 days of receiving the brief or its clarification, whichever is later, and I'll refund the full <span class="amount">$150.</span> No argument.</li>
+          </ul>
+          <p>Got another decision later? Send it over. I also offer ongoing written coaching to owners I've worked with on several briefs.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- WHO I AM -->
-  <section class="section night">
-    <div class="container about">
-      <figure class="portrait">
-        <img src="images/hamza.webp" alt="Hamza Pehlivanov" width="720" height="720">
-      </figure>
-      <div class="about-head">
-        <p class="runhead">Who I am</p>
-        <h2>Hamza Pehlivanov</h2>
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li>Tell me what you're deciding and by when. Estimates are fine and client names can stay out.</li>
+          <li>Within 24 hours you get one observation on your decision by email, free. If the brief can help, I tell you the figures it needs and the question it would settle, with the date you'd have it.</li>
+          <li>If that's worth $150 to you, pay and get the brief. If not, you keep the observation.</li>
+        </ol>
       </div>
-      <div class="about-text">
-        <p class="lead">I’ve taught myself philosophical psychology, mainly because I want to know why people do certain things while knowing full well that they shouldn’t.</p>
-        <p>I tend to read your submissions with an eye out for the reasons you skip over, probably because they would require something of you in the coming days. Naturally, these are reasons you’ll be blind to, since you’re the one they protect. Most of my reply will be about them.</p>
-        <p>There are many examples of my approach in the <a href="essays.html">essays</a> on this site.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- QUESTIONS -->
-  <section class="section paper faq">
-    <div class="container">
-      <p class="runhead">Questions</p>
-      <h2>Straight answers</h2>
-      <div class="qa">
-        <div class="qa-row">
-          <h3><button class="qa-toggle" type="button">Can’t I get this from ChatGPT?<span class="qa-icon" aria-hidden="true"></span></button></h3>
-          <div class="qa-a"><div><p>You can, and it may be enough if you already see everything that keeps the pattern going. It works off what you tell it, and you leave some of that out. I note what you left out, and I point to it again the next time the pattern starts.</p></div></div>
-        </div>
-        <div class="qa-row">
-          <h3><button class="qa-toggle" type="button">What qualifies you?<span class="qa-icon" aria-hidden="true"></span></button></h3>
-          <div class="qa-a"><div><p>Nothing formal, and the essays here show how I work. I work from what you write. Once you are protecting yourself it is hard to spot your own excuse, and with it written down another person can see the point where the trigger turns into one. You can judge that on your own case with the free review before you pay anything, and if you do pay, the first month is refundable in full.</p></div></div>
-        </div>
-        <div class="qa-row">
-          <h3><button class="qa-toggle" type="button">Is this therapy?<span class="qa-icon" aria-hidden="true"></span></button></h3>
-          <div class="qa-a"><div><p>No. This is not therapy and should not be a substitute for it. If you are in crisis or have been diagnosed with a condition, please see someone who is licensed. If your application reads that way to me, I will let you know.</p></div></div>
+    <section class="section audience" aria-labelledby="audience-title">
+      <div class="wrap split">
+        <h2 id="audience-title">Who this is for</h2>
+        <div class="reading">
+          <p class="lead">You own a small, profitable service business and the final call is yours.</p>
+          <p>I weigh the business side of a decision, including whether new software or a new hire pays for itself. If the answer needs tax advice or a technical assessment, I'll tell you in the first read.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- CLOSING -->
-  <section class="section night closing">
-    <div class="container">
-      <h2>The first review <em>is free.</em></h2>
-      <p class="body">It takes about ten minutes, and it doesn’t need to be polished. You leave with a breakdown that’s yours to keep, or we part ways early.</p>
-      <div class="cta-row">
-        <a href="apply.html" class="btn">Apply for a free review</a>
-        <span class="cta-note">Free · No card · Answer within 24 hours</span>
+    </section>
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap split">
+        <h2 id="about-title">Who I am</h2>
+        <div class="bio">
+          <img src="images/hamza.webp" alt="Hamza Pehlivanov" width="720" height="720" loading="lazy" decoding="async">
+          <div>
+            <p><strong>Hamza Pehlivanov.</strong> My fee is the same whichever option you pick. Judge the work on your own decision in the free first read.</p>
+            <a class="text-link" href="essays.html">Read my essays <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
       </div>
-      <div class="after">
-        <p>Not ready yet? I write about this on <a href="https://substack.com/@hamzapehlivanov" target="_blank" rel="noopener">Substack</a>, and the <a href="essays.html">essays</a> are open.</p>
-        <p>Questions before you apply? <a href="mailto:official@nullifythepreset.com">official@nullifythepreset.com</a></p>
+    </section>
+
+    <section class="section apply" id="apply" aria-labelledby="apply-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="apply-title">What are you deciding?</h2>
+        </div>
+        <div class="form-layout">
+          <div class="form-main">
+            <form class="form-fields" id="applicationForm" action="https://api.web3forms.com/submit" method="POST" aria-labelledby="apply-title">
+              <input type="hidden" name="access_key" value="08f08761-cdd8-4b3d-8187-a20ee032c22c">
+              <input type="hidden" name="subject" value="Free first read">
+              <input type="hidden" name="from_name" value="Nullify the Preset">
+              <fieldset class="form-controls" aria-labelledby="apply-title">
+                <div class="form-field">
+                  <label for="decision">What are you deciding, and by when?</label>
+                  <textarea id="decision" name="decision" rows="4" required aria-describedby="decision-hint"></textarea>
+                </div>
+                <div class="form-field">
+                  <label for="rough-figures">Rough figures (optional)</label>
+                  <textarea id="rough-figures" name="rough_figures" rows="2"></textarea>
+                </div>
+                <div class="form-field">
+                  <label for="email">Your email</label>
+                  <input id="email" type="email" name="email" required autocomplete="email">
+                </div>
+                <label class="form-check" for="ai-opt-out">
+                  <input id="ai-opt-out" type="checkbox" name="keep_case_out_of_ai_tools" value="Yes" aria-describedby="ai-hint">
+                  <span>Keep my case out of AI tools</span>
+                </label>
+                <p class="form-hint" id="decision-hint">You can leave out which option you prefer, and client names can stay out.</p>
+                <p class="form-hint" id="ai-hint">I read everything you send myself and I make the recommendation. I use AI tools to help draft reviews; tick the box if you'd rather your case stayed out of them.</p>
+                <p class="form-error" id="form-error" role="alert" hidden>Your request didn't go through. Please try again.</p>
+                <button class="btn" type="submit" id="submitButton">Get my free first read</button>
+                <p class="microcopy">Free first read within 24 hours. No card.</p>
+              </fieldset>
+            </form>
+            <div class="form-success" id="form-success" hidden>
+              <h3 id="success-title" tabindex="-1">Your request is in.</h3>
+            </div>
+          </div>
+          <div class="form-aside">
+            <p>You'll get my reply from <a href="mailto:official@nullifythepreset.com">official@nullifythepreset.com</a> within 24 hours. Check spam if it doesn't arrive.</p>
+            <p>I work Monday to Friday, 8 AM to 4 PM US Eastern (1 PM to 9 PM UK, 2 PM to 10 PM Central Europe). First reads go out within 24 hours, weekends included.</p>
+            <p>Questions first? <a href="mailto:official@nullifythepreset.com">official@nullifythepreset.com</a></p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
-
-</main>
-
-<div class="mobile-cta" id="mobileCta"><a href="apply.html" class="btn">Apply for a free review</a></div>
-
-<footer class="site-footer">
-  <div class="container">
-    <a class="footer-mark" href="index.html">Nullify the Preset</a>
-    <div class="footer-cols">
-      <p class="footer-tag">Psychological consulting, in writing. The first review is free.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
       <div>
-        <h4>Read</h4>
-        <ul>
-          <li><a href="essays.html">Essays</a></li>
-          <li><a href="apply.html">Apply for a free review</a></li>
-          <li><a href="ongoing.html">The ongoing work</a></li>
-          <li><a href="https://substack.com/@hamzapehlivanov" target="_blank" rel="noopener">Substack</a></li>
-          <li><a href="privacy.html">Privacy</a></li>
-        </ul>
+        <a class="wordmark" href="index.html">Nullify <i>the</i> Preset</a>
+        <p>Written · One decision at a time</p>
       </div>
-      <div>
-        <h4>Write</h4>
-        <a class="mail" href="mailto:official@nullifythepreset.com">official@nullifythepreset.com</a>
-        <p>Questions before applying go here. Applications go through the form.</p>
-      </div>
+      <nav aria-label="Footer">
+        <a href="essays.html">Essays</a>
+        <a href="https://substack.com/@hamzapehlivanov">Substack</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
     </div>
-    <div class="footer-bottom">
-      <span>Private · Async · By application only</span>
-      <span>© <span data-year>2026</span> Nullify the Preset</span>
-    </div>
-  </div>
-</footer>
-
-<script src="site.js"></script>
-<script>
-  // The draft in the opening: written, deleted and rewritten, never sent.
-  (function () {
-    const text = document.getElementById('draftText');
-    const count = document.getElementById('draftCount');
-    if (!text || !count) return;
-    const drafts = [
-      'Hey, sorry it took me so long to get back to you. I’ve been thinking about what you said and',
-      'Hi! So about Tuesday. I think I came across wrong, what I meant was',
-      'Honestly, I don’t really know how to say this, so I’ll just',
-      'Hey. Could we talk at some point this week? Nothing serious, I just',
-    ];
-    const box = text.parentElement;
-    function reserve() {
-      const keep = text.textContent;
-      box.style.minHeight = '';
-      let tallest = 0;
-      drafts.forEach((d) => { text.textContent = d; tallest = Math.max(tallest, box.offsetHeight); });
-      text.textContent = keep;
-      box.style.minHeight = tallest + 'px';
-    }
-    reserve();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
-    let resizeTimer;
-    addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(reserve, 150); });
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    let i = 0, n = parseInt(count.textContent, 10) || 0;
-    (async function run() {
-      await wait(2600);
-      for (;;) {
-        const cur = text.textContent;
-        for (let k = cur.length; k >= 0; k--) { text.textContent = cur.slice(0, k); await wait(14); }
-        count.textContent = ++n;
-        await wait(650);
-        i = (i + 1) % drafts.length;
-        const next = drafts[i];
-        for (let k = 1; k <= next.length; k++) {
-          text.textContent = next.slice(0, k);
-          await wait(next[k - 1] === ' ' ? 70 : 34 + Math.random() * 46);
-        }
-        await wait(2400);
-      }
-    })();
-  })();
-</script>
+  </footer>
+  <script src="site.js"></script>
 </body>
 </html>
