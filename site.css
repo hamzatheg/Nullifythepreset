@@ -198,6 +198,37 @@ a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
 @media (min-width: 1000px) { .about-text { font-size: 1.0625rem; } }
 .text-link { display: inline-block; font-weight: 500; margin-top: 18px; }
 
+.apply { background: #eeede6; }
+.section-head { padding-bottom: clamp(22px, 3vw, 42px); }
+.form-layout { display: grid; align-items: start; gap: clamp(30px, 6vw, 98px); }
+.form-controls { min-inline-size: 0; padding: 0; margin: 0; border: 0; }
+.form-field { margin-bottom: 20px; }
+.form-field label, .form-check { font-weight: 500; font-size: 0.99rem; }
+.form-field label { display: block; margin-bottom: 6px; }
+.form-field input, .form-field textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: #fffefa;
+  border: 1px solid #787b6f;
+  border-radius: 1px;
+  line-height: 1.5;
+}
+.form-field input { min-height: 44px; }
+.form-field textarea { resize: vertical; min-height: 70px; }
+.form-check { display: flex; width: fit-content; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; }
+.form-check input { flex: none; width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--ink); }
+.form-hint { color: var(--muted); font-size: 0.91rem; line-height: 1.5; margin-top: 0.75em; }
+.form-error { margin-top: 1em; font-weight: 600; }
+.form-fields .btn { margin-top: 20px; }
+.form-controls:disabled .btn { cursor: progress; }
+.form-success { border-block: 1px solid var(--ink); padding: 28px 0; }
+.form-success h3 { font-size: 2.5rem; line-height: 1.1; }
+.form-aside { max-width: 25rem; padding-top: 15px; border-top: 1px solid var(--ink); font-size: 0.94rem; }
+.form-aside p + p { margin-top: 1.2em; }
+.form-aside a { overflow-wrap: anywhere; }
+
 @media (min-width: 650px) {
   .form-layout { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
 }
