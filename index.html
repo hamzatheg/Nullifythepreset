@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=20261202">
+  <link rel="stylesheet" href="site.css?v=20261203a">
 <!-- Reddit Pixel -->
 <script>
 !function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js?pixel_id=a2_k1x84lyjpc01",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);rdt('init','a2_k1x84lyjpc01');rdt('track', 'PageVisit');
@@ -42,6 +42,7 @@
           <p>Send me the choice you're weighing. You get a free first read within 24 hours. For <span class="amount">$150</span> I tell you in writing which option I'd choose and why, with the strongest case against it.</p>
           <a class="btn" href="#apply">Get my free first read <span class="arrow" aria-hidden="true">↓</span></a>
           <p class="microcopy">Free, no card. The full brief is $150, refunded if it isn't useful.</p>
+          <p class="microcopy returning-note">Already agreed a scope and date with me? Use the payment link in my reply.</p>
         </div>
         <nav class="contents" aria-label="On this page">
           <p class="small-label">On this page</p>
@@ -99,26 +100,50 @@
       </div>
     </section>
 
-    <section class="section" id="brief" aria-labelledby="brief-title">
-      <div class="wrap split">
-        <h2 id="brief-title">What you get for <span class="amount">$150</span></h2>
-        <div class="reading">
-          <p>Every brief opens with my recommendation. It also covers:</p>
-          <ul class="brief-list">
-            <li>The number or assumption your decision turns on</li>
-            <li>The strongest case against my recommendation</li>
-            <li>What would change my mind</li>
-            <li>The next step, with a date</li>
-          </ul>
-          <p>After the brief you can ask one round of questions, then check in up to three times over 14 days. I reply within one working day.</p>
-          <ul class="terms">
-            <li>Delivered by the date we agree, before your deadline. If I can't make it, I say so in the first read.</li>
-            <li>No call, no meeting. A few sentences and estimates are enough.</li>
-            <li>Payment by card, through a link I send once we've agreed what the brief covers and when you'll have it.</li>
-            <li class="refund"><strong>Not useful?</strong> Reply "refund" within 7 days of receiving the brief or its clarification, whichever is later, and I'll refund the full <span class="amount">$150.</span> No argument.</li>
-          </ul>
-          <p>Got another decision later? Send it over. I also offer ongoing written coaching to owners I've worked with on several briefs.</p>
+    <section class="section brief" id="brief" aria-labelledby="brief-title">
+      <div class="wrap">
+        <div class="brief-head">
+          <h2 id="brief-title">What you get for <span class="amount">$150</span></h2>
+          <p class="brief-price-note">One decision. One fixed price, in USD.</p>
         </div>
+        <div class="brief-grid">
+          <div class="brief-content reading">
+            <h3 class="brief-subhead">Your recommendation</h3>
+            <p>Every brief opens with my recommendation. It also covers:</p>
+            <ul class="brief-list">
+              <li>The number or assumption your decision turns on</li>
+              <li>The strongest case against my recommendation</li>
+              <li>What would change my mind</li>
+              <li>The next step, with a date</li>
+            </ul>
+            <h3 class="brief-subhead">Follow-up included</h3>
+            <p>After the brief you can ask one round of questions, then check in up to three times over 14 days. I reply within one working day.</p>
+            <p class="brief-scope">A new decision needs a new scope. Correcting an error in my brief is included.</p>
+          </div>
+          <div class="brief-details">
+            <h3 class="brief-subhead">Delivery &amp; payment</h3>
+            <dl class="brief-terms">
+              <div>
+                <dt>Delivered</dt>
+                <dd>By the date we agree, before your deadline. If I can't make it, I say so in the first read.</dd>
+              </div>
+              <div>
+                <dt>All in writing</dt>
+                <dd>No call, no meeting. A few sentences and estimates are enough.</dd>
+              </div>
+              <div>
+                <dt>Payment</dt>
+                <dd>By card, through a link I send once we've agreed what the brief covers and when you'll have it.</dd>
+              </div>
+            </dl>
+            <div class="brief-refund">
+              <h3>Not useful?</h3>
+              <p>Reply "refund" within 7 days of receiving the brief or its clarification, whichever is later, and I'll refund the full <span class="amount">$150.</span> No argument.</p>
+              <p class="refund-window">Check-ins don't extend this window.</p>
+            </div>
+          </div>
+        </div>
+        <p class="brief-ongoing">Got another decision later? Send it over. I also offer ongoing written coaching to owners I've worked with on several briefs.</p>
       </div>
     </section>
 
@@ -170,6 +195,7 @@
                 <div class="form-field">
                   <label for="decision">What are you deciding, and by when?</label>
                   <textarea id="decision" name="decision" rows="4" required aria-describedby="decision-hint"></textarea>
+                  <p class="form-hint" id="decision-hint">You can leave out which option you prefer, and client names can stay out.</p>
                 </div>
                 <div class="form-field">
                   <label for="rough-figures">Rough figures (optional)</label>
@@ -183,7 +209,6 @@
                   <input id="ai-opt-out" type="checkbox" name="keep_case_out_of_ai_tools" value="Yes" aria-describedby="ai-hint">
                   <span>Keep my case out of AI tools</span>
                 </label>
-                <p class="form-hint" id="decision-hint">You can leave out which option you prefer, and client names can stay out.</p>
                 <p class="form-hint" id="ai-hint">I read everything you send myself and I make the recommendation. I use AI tools to help draft reviews; tick the box if you'd rather your case stayed out of them.</p>
                 <p class="form-error" id="form-error" role="alert" hidden>Your request didn't go through. Please try again.</p>
                 <button class="btn" type="submit" id="submitButton">Get my free first read</button>
@@ -196,7 +221,7 @@
           </div>
           <div class="form-aside">
             <p>You'll get my reply from <a href="mailto:official@nullifythepreset.com">official@nullifythepreset.com</a> within 24 hours. Check spam if it doesn't arrive.</p>
-            <p>I work Monday to Friday, 8 AM to 4 PM US Eastern (1 PM to 9 PM UK, 2 PM to 10 PM Central Europe). First reads go out within 24 hours, weekends included.</p>
+            <p>I work Monday to Friday, 8 AM to 4 PM US Eastern. First reads go out within 24 hours, weekends included.</p>
             <p>Questions first? <a href="mailto:official@nullifythepreset.com">official@nullifythepreset.com</a></p>
           </div>
         </div>

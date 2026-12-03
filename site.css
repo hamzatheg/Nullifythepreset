@@ -121,6 +121,7 @@ a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
 .hero-offer .btn { margin-top: 21px; }
 .arrow { font: 1.25rem/1 var(--sans); }
 .microcopy { color: var(--muted); font-size: 0.85rem; line-height: 1.5; margin-top: 9px; text-wrap: pretty; }
+.returning-note { max-width: 32rem; margin-top: 14px; }
 .contents { display: none; }
 @media (min-width: 780px) {
   .hero-bottom { grid-template-columns: minmax(0, 1fr) clamp(11rem, 18%, 15rem); justify-content: space-between; }
@@ -146,7 +147,7 @@ a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
 @media (min-width: 1000px) {
   .reading, .steps li, .decision > p + p, .first-note p, .form-aside { font-size: 1.0625rem; }
   .memo dd { font-size: 1rem; }
-  .reading .brief-list li, .reading .terms li { font-size: 1.02rem; }
+  .reading .brief-list li { font-size: 1.02rem; }
 }
 
 .example { background: #eeede6; }
@@ -173,13 +174,28 @@ a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
   .decision > p + p { padding-right: 1.5rem; }
 }
 
-.brief-list, .terms { margin-block: 22px; padding: 0; }
+.brief-head { margin-bottom: clamp(30px, 3.8vw, 52px); }
+.brief-price-note { margin-top: 14px; color: var(--muted); font-size: 0.9rem; }
+.brief-grid { display: grid; gap: clamp(32px, 4.5vw, 64px); align-items: start; }
+.brief-grid > div { min-width: 0; }
+.brief-content { max-width: none; }
+.brief-subhead { font-size: clamp(1.9rem, 2.4vw, 2.35rem); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 15px; }
+.brief-list { margin: 20px 0 30px; padding: 0; }
 .brief-list { border-top: 1px solid var(--line); }
 .brief-list li { position: relative; list-style: none; padding: 11px 0 11px 1.35rem; border-bottom: 1px solid var(--line); font-weight: 500; }
 .brief-list li::before { content: ""; width: 5px; height: 5px; position: absolute; left: 0; top: 1.3em; background: var(--ink); }
-.terms li { margin: 12px 0 0 1.15em; padding-left: 0.25em; }
-.terms .refund { list-style: none; margin: 20px 0 0; padding: 18px 22px; background: #eeede6; border-left: 2px solid var(--ink); }
-.refund strong { font-weight: 600; }
+.brief-scope { color: var(--muted); font-size: 0.94rem; }
+.brief-terms { border-top: 1px solid var(--line); }
+.brief-terms > div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 18px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+.brief-terms dt { font-weight: 600; font-size: 0.86rem; padding-top: 0.15em; }
+.brief-terms dd { font-size: 1rem; line-height: 1.55; }
+.brief-refund { margin-top: 24px; padding: 22px; background: #eeede6; border-left: 2px solid var(--ink); }
+.brief-refund h3 { font-size: 1.9rem; line-height: 1.05; letter-spacing: -0.02em; }
+.brief-refund p { margin-top: 12px; font-size: 0.96rem; line-height: 1.55; }
+.brief-refund .refund-window { font-size: 0.84rem; color: var(--muted); }
+.brief-ongoing { margin-top: clamp(28px, 3vw, 42px); padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.94rem; }
+@media (min-width: 900px) { .brief-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .brief-terms > div { grid-template-columns: minmax(0, 1fr); gap: 5px; } }
 .how { background: #f2f1eb; }
 .steps { counter-reset: step; display: grid; gap: 24px; list-style: none; padding: 0; margin-top: clamp(30px, 3.5vw, 50px); }
 .steps li { counter-increment: step; display: grid; align-content: start; gap: 14px; border-top: 1px solid var(--ink); padding-top: 12px; }
