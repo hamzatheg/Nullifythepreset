@@ -27,7 +27,8 @@
   const decision = form.elements.decision;
   const figures = form.elements.rough_figures;
   const email = form.elements.email;
-  const optOut = form.elements.keep_case_out_of_ai_tools;
+  const legacyOptOut = form.elements.keep_case_out_of_ai_tools;
+  const requestsNoAI = (value) => /\bno\s+ai\b/i.test(value);
   const controls = form.querySelector('fieldset');
   const button = form.querySelector('[type="submit"]');
   const buttonLabel = button.textContent;
@@ -39,7 +40,12 @@
     decision.value = draft.decision || '';
     figures.value = draft.rough_figures || '';
     email.value = draft.email || '';
-    optOut.checked = draft.keep_case_out_of_ai_tools === true;
+    if (legacyOptOut) {
+      legacyOptOut.checked = draft.keep_case_out_of_ai_tools === true;
+    } else if (draft.keep_case_out_of_ai_tools === true && !requestsNoAI(decision.value)) {
+      // Carry a saved checkbox preference into the message the owner will receive.
+      decision.value = ['no AI', decision.value].filter(Boolean).join('\n\n');
+    }
   } catch {
     // An unavailable or unreadable draft does not block a new request.
   }
@@ -52,7 +58,7 @@
         decision: decision.value,
         rough_figures: figures.value,
         email: email.value,
-        keep_case_out_of_ai_tools: optOut.checked
+        keep_case_out_of_ai_tools: legacyOptOut?.checked === true
       }));
     } catch {
       // The visitor can still send the form without a local draft.
@@ -76,7 +82,7 @@
       rough_figures: figures.value.trim(),
       email: email.value.trim(),
       replyto: email.value.trim(),
-      keep_case_out_of_ai_tools: optOut.checked ? 'Yes' : 'No',
+      keep_case_out_of_ai_tools: (legacyOptOut?.checked || requestsNoAI(decision.value) || requestsNoAI(figures.value)) ? 'Yes' : 'No',
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || '',
       source: source.source || '',
       medium: source.medium || '',

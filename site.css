@@ -267,3 +267,12 @@ a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
   .hero-offer .btn { justify-content: space-between; }
   .footer-inner { align-items: flex-start; flex-direction: column; gap: 15px; }
 }
+
+.hero-offer > p + p { margin-top: 0.8em; }
+.about-text > p + p:not(.about-name) { margin-top: 1em; }
+.worked-examples { max-width: 42rem; padding-block: var(--spacing); }
+.worked-examples h1 { font-size: clamp(3.2rem, 7vw, 5.5rem); line-height: 1; letter-spacing: -0.035em; }
+.worked-examples h1 + p { margin-top: 1em; color: var(--muted); }
+.example-story { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+.example-story h2 { font-size: clamp(2.4rem, 4vw, 3.4rem); scroll-margin-top: calc(var(--head) + 1.5rem); }
+.example-story p { margin-top: 1em; }
