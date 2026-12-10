@@ -276,3 +276,30 @@ a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
 .example-story { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 2rem; }
 .example-story h2 { font-size: clamp(2.4rem, 4vw, 3.4rem); scroll-margin-top: calc(var(--head) + 1.5rem); }
 .example-story p { margin-top: 1em; }
+
+.situations {
+  display: grid;
+  gap: clamp(24px, 4vw, 64px);
+  margin-top: clamp(30px, 3.5vw, 50px);
+}
+.situations article { border-top: 1px solid var(--ink); padding-top: 16px; }
+.situations h3, .practical-questions h3 {
+  font-size: clamp(1.7rem, 2.4vw, 2.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.45em;
+}
+.situation-prompt { max-width: 42rem; margin-top: 2rem; }
+.advisory-example { margin-top: clamp(24px, 3.4vw, 48px); }
+.advisory-example .memo h3 { margin-bottom: 1.25rem; }
+.advisory-example blockquote {
+  margin: 1.2em 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+  font: 400 clamp(1.4rem, 2vw, 1.75rem)/1.25 var(--serif);
+}
+.practical-questions p + h3 { margin-top: 1em; }
+.practical-questions h3 { border-top: 1px solid var(--line); padding-top: 0.55em; }
+@media (min-width: 780px) {
+  .situations { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

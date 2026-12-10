@@ -69,7 +69,7 @@
     event.preventDefault();
     if (controls.disabled) return;
     if (!decision.value.trim()) {
-      decision.setCustomValidity("Please enter the decision you're weighing.");
+      decision.setCustomValidity("Please describe the situation you’d like me to read.");
       decision.reportValidity();
       return;
     }
