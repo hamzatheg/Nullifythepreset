@@ -108,6 +108,8 @@ a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
   justify-content: center;
   gap: 1.8em;
   min-height: 48px;
+  max-width: 100%;
+  text-wrap: balance;
   padding: 13px 21px;
   background: var(--accent);
   border: 1px solid var(--accent);
@@ -118,7 +120,7 @@ a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
   cursor: pointer;
 }
 .btn:hover { background: #7d3321; border-color: #7d3321; }
-.hero-offer .btn { margin-top: 21px; }
+.hero-offer .btn, .reading .btn { margin-top: 21px; }
 .arrow { font: 1.25rem/1 var(--sans); }
 .microcopy { color: var(--muted); font-size: 0.85rem; line-height: 1.5; margin-top: 9px; text-wrap: pretty; }
 .returning-note { max-width: 32rem; margin-top: 14px; }
@@ -143,6 +145,7 @@ a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
 @media (min-width: 780px) {
   .split { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
   .split > h2 { max-width: 11ch; position: sticky; top: calc(var(--head) + 28px); }
+  .split > .long-title { max-width: none; }
 }
 @media (min-width: 1000px) {
   .reading, .steps li, .decision > p + p, .first-note p, .form-aside { font-size: 1.0625rem; }
@@ -171,6 +174,7 @@ a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
   .example-head, .decision, .documents { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(30px, 5vw, 84px); }
   .example-head { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; }
   .example-caption { max-width: 27ch; justify-self: end; }
+  .example-head h2 { grid-area: 1 / 1; }
   .decision > p + p { padding-right: 1.5rem; }
 }
 
@@ -204,6 +208,7 @@ a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
 .about-a { display: grid; gap: 28px; align-items: center; }
 .about-a img { width: min(100%, 16.5rem); mix-blend-mode: multiply; border-bottom: 1px solid var(--ink); }
 .about-text h2 { margin-bottom: 0.35em; }
+.about-text h3 { margin-top: 1em; }
 .about-name { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.095em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
 .about-text .lead { max-width: 24ch; margin-bottom: 0.6em; }
 .about-text > p:not(.lead):not(.about-name) { max-width: 34rem; }
@@ -237,16 +242,25 @@ a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
 .form-check input { flex: none; width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--ink); }
 .form-hint { color: var(--muted); font-size: 0.91rem; line-height: 1.5; margin-top: 0.75em; }
 .form-error { margin-top: 1em; font-weight: 600; }
-.form-fields .btn { margin-top: 20px; }
+.form-main { min-width: 0; overflow-wrap: anywhere; }
+.form-main :is(h3, input, textarea, button) { scroll-margin-top: calc(var(--head) + 24px); }
+.form-step:not([hidden]) + .form-step { margin-top: 2rem; }
+.form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-top: 20px; }
+.form-link { padding: 8px 0; background: none; border: 0; color: inherit; text-decoration: underline; text-underline-offset: 0.22em; cursor: pointer; }
+.form-controls [aria-invalid="true"] { border-color: var(--accent); }
+#review dt { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-top: 1em; border-top: 1px solid var(--line); font-weight: 600; }
+#review dd { white-space: pre-wrap; }
 .form-controls:disabled .btn { cursor: progress; }
 .form-success { border-block: 1px solid var(--ink); padding: 28px 0; }
 .form-success h3 { font-size: 2.5rem; line-height: 1.1; }
+.form-success p { margin-top: 1em; }
 .form-aside { max-width: 25rem; padding-top: 15px; border-top: 1px solid var(--ink); font-size: 0.94rem; }
 .form-aside p + p { margin-top: 1.2em; }
 .form-aside a { overflow-wrap: anywhere; }
 
 @media (min-width: 650px) {
   .form-layout { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .form-main { grid-area: 1 / 1; }
 }
 .site-footer { padding-block: clamp(32px, 4vw, 58px); border-top: 1px solid var(--line); }
 .footer-inner p { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
@@ -267,6 +281,10 @@ a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
   .hero-offer .btn { justify-content: space-between; }
   .footer-inner { align-items: flex-start; flex-direction: column; gap: 15px; }
 }
+@media (max-width: 350px) {
+  .masthead-inner, .masthead nav { gap: 9px; }
+  .masthead .nav-apply span { display: none; }
+}
 
 .hero-offer > p + p { margin-top: 0.8em; }
 .about-text > p + p:not(.about-name) { margin-top: 1em; }
@@ -283,7 +301,7 @@ a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
   margin-top: clamp(30px, 3.5vw, 50px);
 }
 .situations article { border-top: 1px solid var(--ink); padding-top: 16px; }
-.situations h3, .practical-questions h3 {
+.situations h3, .practical-questions h3, .subsections h3 {
   font-size: clamp(1.7rem, 2.4vw, 2.35rem);
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -292,14 +310,10 @@ a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
 .situation-prompt { max-width: 42rem; margin-top: 2rem; }
 .advisory-example { margin-top: clamp(24px, 3.4vw, 48px); }
 .advisory-example .memo h3 { margin-bottom: 1.25rem; }
-.advisory-example blockquote {
-  margin: 1.2em 0;
-  padding-left: 1rem;
-  border-left: 2px solid var(--accent);
-  font: 400 clamp(1.4rem, 2vw, 1.75rem)/1.25 var(--serif);
-}
-.practical-questions p + h3 { margin-top: 1em; }
-.practical-questions h3 { border-top: 1px solid var(--line); padding-top: 0.55em; }
+.advisory-example .memo p + h3 { margin-top: 0.75em; }
+.advisory-example blockquote { margin: 0 0 1.2em; }
+:is(.practical-questions, .subsections) p + h3 { margin-top: 1em; }
+:is(.practical-questions, .subsections) h3 { border-top: 1px solid var(--line); padding-top: 0.55em; }
 @media (min-width: 780px) {
   .situations { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

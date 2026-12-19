@@ -24,65 +24,151 @@
   const form = document.getElementById('applicationForm');
   if (!form) return;
 
-  const decision = form.elements.decision;
-  const figures = form.elements.rough_figures;
-  const email = form.elements.email;
-  const legacyOptOut = form.elements.keep_case_out_of_ai_tools;
-  const requestsNoAI = (value) => /\bno\s+ai\b/i.test(value);
+  const steps = [...form.querySelectorAll('.form-step')];
+  const lastStep = steps.length - 1;
   const controls = form.querySelector('fieldset');
-  const button = form.querySelector('[type="submit"]');
-  const buttonLabel = button.textContent;
+  const back = document.getElementById('back');
+  const next = document.getElementById('next');
+  const submit = document.getElementById('submitButton');
+  const submitLabel = submit.firstChild.textContent;
+  const note = document.getElementById('submit-note');
+  const review = document.getElementById('review');
   const error = document.getElementById('form-error');
-  const draftKey = 'ntp_draft';
+  const messages = {
+    role: 'Choose your professional position.',
+    recent_example: 'Describe a recent example.',
+    reasoning: 'Describe what made your response seem reasonable or necessary.',
+    first_name: 'Enter your first name.',
+    email: 'Enter a valid email address.'
+  };
+  const names = Object.keys(messages);
+  let currentStep = 0;
+  let editing = false;
 
+  // Separate storage keeps earlier application formats intact.
+  const draftKey = 'ntp_leadership_v1';
+  let savedDraft = null;
   try {
-    const draft = JSON.parse(localStorage.getItem(draftKey)) || {};
-    decision.value = draft.decision || '';
-    figures.value = draft.rough_figures || '';
-    email.value = draft.email || '';
-    if (legacyOptOut) {
-      legacyOptOut.checked = draft.keep_case_out_of_ai_tools === true;
-    } else if (draft.keep_case_out_of_ai_tools === true && !requestsNoAI(decision.value)) {
-      // Carry a saved checkbox preference into the message the owner will receive.
-      decision.value = ['no AI', decision.value].filter(Boolean).join('\n\n');
+    const stored = localStorage.getItem(draftKey);
+    const draft = JSON.parse(stored);
+    if (draft && names.every(name => typeof draft.answers?.[name] === 'string')) {
+      for (const name of names) form.elements.namedItem(name).value = draft.answers[name];
+      if (Number.isInteger(draft.step) && steps[draft.step]) currentStep = draft.step;
+      savedDraft = stored;
     }
   } catch {
     // An unavailable or unreadable draft does not block a new request.
   }
 
-  form.addEventListener('input', () => {
-    decision.setCustomValidity('');
-    error.hidden = true;
+  function saveDraft() {
     try {
-      localStorage.setItem(draftKey, JSON.stringify({
-        decision: decision.value,
-        rough_figures: figures.value,
-        email: email.value,
-        keep_case_out_of_ai_tools: legacyOptOut?.checked === true
-      }));
+      // Protect unrecognized data and changes made in another tab.
+      if (localStorage.getItem(draftKey) !== savedDraft) return;
+      const answers = Object.fromEntries(names.map(name => [name, form.elements.namedItem(name).value]));
+      const draft = JSON.stringify({ step: currentStep, answers });
+      localStorage.setItem(draftKey, draft);
+      savedDraft = draft;
     } catch {
-      // The visitor can still send the form without a local draft.
+      // Navigation and submission work without browser storage.
     }
+  }
+
+  function showReview() {
+    review.replaceChildren();
+    // Name and email are already editable on this step.
+    for (const [index, step] of steps.slice(0, lastStep).entries()) {
+      const title = step.querySelector('h3').textContent;
+      const name = step.querySelector('[name]').name;
+      const term = document.createElement('dt');
+      term.textContent = title;
+      const edit = document.createElement('button');
+      edit.type = 'button';
+      edit.className = 'form-link';
+      edit.textContent = 'Edit';
+      edit.setAttribute('aria-label', 'Edit ' + title);
+      edit.addEventListener('click', () => {
+        editing = true;
+        showStep(index);
+      });
+      term.append(edit);
+      const answer = document.createElement('dd');
+      answer.textContent = form.elements.namedItem(name).value;
+      review.append(term, answer);
+    }
+    review.hidden = false;
+  }
+
+  function showStep(index, focus = true) {
+    currentStep = index;
+    const final = index === lastStep;
+    steps.forEach((step, i) => { step.hidden = i !== index; });
+    back.hidden = index === 0;
+    next.hidden = final;
+    submit.hidden = !final;
+    submit.disabled = !final;
+    note.hidden = !final;
+    error.hidden = true;
+    if (final) showReview();
+    if (focus) {
+      saveDraft();
+      const heading = steps[index].querySelector('h3');
+      heading.focus();
+      heading.scrollIntoView({ block: 'start' });
+    }
+  }
+
+  function setError(input, message) {
+    const hint = document.getElementById(input.name + '-error');
+    hint.textContent = message;
+    hint.hidden = !message;
+    for (const field of form.querySelectorAll('[name="' + input.name + '"]')) {
+      if (message) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+    }
+  }
+
+  function validate(index) {
+    for (const input of steps[index].querySelectorAll('[required]')) {
+      if (input.value.trim() && input.validity.valid) continue;
+      if (index !== currentStep) showStep(index);
+      setError(input, messages[input.name]);
+      input.focus();
+      return false;
+    }
+    return true;
+  }
+
+  form.addEventListener('input', event => {
+    setError(event.target, '');
+    error.hidden = true;
+    saveDraft();
   });
 
-  form.addEventListener('submit', async (event) => {
+  back.addEventListener('click', () => {
+    editing = false;
+    showStep(currentStep - 1);
+  });
+
+  next.addEventListener('click', () => {
+    if (!validate(currentStep)) return;
+    showStep(editing ? lastStep : currentStep + 1);
+    editing = false;
+  });
+
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (controls.disabled) return;
-    if (!decision.value.trim()) {
-      decision.setCustomValidity("Please describe the situation you’d like me to read.");
-      decision.reportValidity();
-      return;
+    if (currentStep !== lastStep || form.hidden || controls.disabled) return;
+    for (let index = 0; index <= lastStep; index++) {
+      if (!validate(index)) return;
     }
 
+    const data = new FormData(form);
+    for (const name of names) data.set(name, data.get(name).trim());
     const sourceLabel = source.source || (source.referrer || '').replace(/^https?:\/\//, '').split('/')[0] || 'direct';
     const payload = {
-      ...Object.fromEntries(new FormData(form)),
-      subject: form.elements.subject.value + ' [' + sourceLabel + ']',
-      decision: decision.value.trim(),
-      rough_figures: figures.value.trim(),
-      email: email.value.trim(),
-      replyto: email.value.trim(),
-      keep_case_out_of_ai_tools: (legacyOptOut?.checked || requestsNoAI(decision.value) || requestsNoAI(figures.value)) ? 'Yes' : 'No',
+      ...Object.fromEntries(data),
+      subject: data.get('subject') + ' [' + sourceLabel + ']',
+      replyto: data.get('email'),
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || '',
       source: source.source || '',
       medium: source.medium || '',
@@ -94,7 +180,7 @@
 
     controls.disabled = true;
     error.hidden = true;
-    button.textContent = 'Sending…';
+    submit.firstChild.textContent = 'Sending…';
     form.setAttribute('aria-busy', 'true');
     try {
       const response = await fetch(form.action, {
@@ -107,18 +193,25 @@
     } catch {
       error.hidden = false;
       controls.disabled = false;
-      button.textContent = buttonLabel;
-      button.focus();
+      submit.firstChild.textContent = submitLabel;
+      submit.focus();
       return;
     } finally {
       form.removeAttribute('aria-busy');
     }
 
     form.reset();
-    try { localStorage.removeItem(draftKey); } catch { /* Storage is optional. */ }
+    review.replaceChildren();
+    try {
+      if (localStorage.getItem(draftKey) === savedDraft) localStorage.removeItem(draftKey);
+    } catch { /* Storage is optional. */ }
     form.hidden = true;
     document.getElementById('form-success').hidden = false;
     document.getElementById('success-title').focus();
     if (typeof window.rdt === 'function') window.rdt('track', 'Lead');
   });
+
+  // Without script, the same fields form one native, validated POST.
+  form.noValidate = true;
+  showStep(currentStep, false);
 })();
