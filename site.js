@@ -25,6 +25,8 @@
   if (!form) return;
 
   const steps = [...form.querySelectorAll('.form-step')];
+  const progress = document.getElementById('form-progress');
+  progress.max = steps.length;
   const lastStep = steps.length - 1;
   const controls = form.querySelector('fieldset');
   const back = document.getElementById('back');
@@ -100,6 +102,9 @@
 
   function showStep(index, focus = true) {
     currentStep = index;
+    progress.value = index + 1;
+    progress.setAttribute('aria-valuetext', 'Step ' + (index + 1) + ' of ' + steps.length);
+    progress.hidden = false;
     const final = index === lastStep;
     steps.forEach((step, i) => { step.hidden = i !== index; });
     back.hidden = index === 0;
@@ -214,4 +219,62 @@
   // Without script, the same fields form one native, validated POST.
   form.noValidate = true;
   showStep(currentStep, false);
+})();
+
+(function () {
+  // Native disclosures stay usable if script is blocked.
+  for (const button of document.querySelectorAll('.expand-all')) {
+    const group = document.getElementById(button.getAttribute('aria-controls'));
+    const items = [...group.querySelectorAll('details')];
+    const label = button.textContent;
+    const allOpen = () => items.every(item => item.open);
+    function updateLabel() {
+      button.textContent = allOpen() ? 'Collapse all ' + group.id : label;
+    }
+
+    button.addEventListener('click', () => {
+      const expand = !allOpen();
+      for (const item of items) item.open = expand;
+      if (!expand && group.getBoundingClientRect().top < 0) group.scrollIntoView();
+    });
+    group.addEventListener('toggle', updateLabel, true);
+    updateLabel();
+    button.hidden = false;
+  }
+
+  // The page index doubles as the compact navigation on smaller screens.
+  const menu = document.querySelector('.menu-button');
+  if (menu) {
+    const contents = document.getElementById('contents');
+    const hero = document.querySelector('.hero');
+    const compact = window.matchMedia('(max-width: 899px)');
+
+    function setMenu(open) {
+      menu.setAttribute('aria-expanded', String(open));
+      contents.hidden = compact.matches && !open;
+    }
+
+    function placeMenu() {
+      menu.hidden = !compact.matches;
+      if (compact.matches) menu.closest('header').append(contents);
+      else hero.after(contents);
+      setMenu(false);
+    }
+
+    menu.addEventListener('click', () => setMenu(contents.hidden));
+    document.addEventListener('click', event => {
+      if (!menu.contains(event.target) && compact.matches) setMenu(false);
+    });
+    document.addEventListener('focusin', event => {
+      if (compact.matches && event.target !== menu && !contents.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && compact.matches && !contents.hidden) {
+        setMenu(false);
+        menu.focus();
+      }
+    });
+    compact.addEventListener('change', placeMenu);
+    placeMenu();
+  }
 })();
