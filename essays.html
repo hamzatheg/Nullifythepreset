@@ -3,37 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#faf9f5">
+<meta name="theme-color" content="#faf9f2">
 <title>Essays · Nullify the Preset</title>
 <meta name="description" content="Twelve short essays on patterns that keep running after you understand them.">
-<link rel="stylesheet" href="site.css?v=20261219">
+<link rel="icon" href="images/mark.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="site.css?v=round2">
 <style>
-.catalog { padding-block: clamp(52px, 7vw, 100px) clamp(64px, 8vw, 104px); }
-.catalog-head { padding-bottom: clamp(32px, 4vw, 54px); }
-.catalog-head .runhead, .doc-meta, .toc .n, .essay-nav .k {
-  color: var(--muted);
-  font: 600 0.78rem/1.5 var(--sans);
-  letter-spacing: 0.07em;
+.catalog { padding-block: clamp(44px, 6vw, 88px) var(--spacing); }
+.catalog > .wrap { display: grid; align-items: start; gap: clamp(32px, 5vw, 72px); }
+.runhead, .doc-meta, .essay-nav .k {
+  color: var(--accent);
+  font: 600 0.75rem/1.5 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
-.catalog h1 { margin-block: 0.12em 0.16em; font: 400 clamp(4.5rem, 10vw, 9.5rem)/1 var(--serif); letter-spacing: -0.045em; }
-.catalog .lead { max-width: 29rem; font-size: 1.125rem; }
-.toc { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ink); }
+.runhead, .doc-meta { display: flex; align-items: center; gap: 12px; }
+.runhead::before, .doc-meta::before { content: ""; width: 2rem; height: 1px; background: var(--gold); }
+.catalog h1 { margin-block: 0.12em 0.18em; font: 400 clamp(4.5rem, 9vw, 8rem)/1 var(--serif); letter-spacing: -0.035em; }
+.catalog .lead { max-width: 34ch; color: var(--muted); font: 400 clamp(1rem, 1.4vw, 1.125rem)/1.6 var(--sans); text-wrap: pretty; }
+@media (min-width: 62rem) {
+  .catalog > .wrap { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); }
+  .catalog-head { position: sticky; top: calc(var(--head) + 2.5rem); }
+}
+.toc { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--accent); }
 .toc li { border-bottom: 1px solid var(--line); }
 .toc a {
   display: grid;
-  grid-template-columns: clamp(2.2rem, 6vw, 5.6rem) minmax(0, 1fr);
-  gap: 12px;
-  align-items: baseline;
-  padding-block: clamp(16px, 2.2vw, 26px);
+  grid-template-columns: 2ch minmax(0, 1fr) auto;
+  gap: clamp(12px, 2vw, 30px);
+  align-items: center;
+  padding-block: clamp(16px, 1.6vw, 24px);
   text-decoration: none;
 }
-.toc .t { font: 400 clamp(1.55rem, 3.2vw, 2.45rem)/1.15 var(--serif); }
-.toc a:hover .t, .essay-nav a:hover .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-.essay-view { max-width: 45rem; margin-inline: auto; padding: clamp(40px, 6vw, 80px) clamp(20px, 4vw, 42px) clamp(64px, 8vw, 104px); }
-.essay-view .back-link { display: inline-block; font-size: 0.95rem; margin-bottom: clamp(34px, 4vw, 50px); }
-.essay-view h1 { margin-block: 0.2em 0.55em; font: 400 clamp(2.8rem, 6vw, 4.7rem)/1.02 var(--serif); letter-spacing: -0.026em; }
-.doc-body { font: 400 clamp(1.08rem, 1.3vw, 1.22rem)/1.72 Georgia, serif; }
-.doc-body p { margin: 0 0 1.15em; }
+.toc .n { font: 600 0.81rem/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--accent); }
+.toc .t { font: 400 clamp(1.45rem, 2.35vw, 2rem)/1.16 var(--serif); text-wrap: pretty; }
+.toc a::after { content: "→" / ""; color: var(--accent); font-size: 1.25rem; }
+.toc a:hover .t, .essay-nav a:hover .t { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+
+.essay-view {
+  width: min(41rem, calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+  padding-block: clamp(24px, 4vw, 54px) var(--spacing);
+}
+.essay-view .back-link { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: clamp(24px, 3vw, 44px); font-size: 0.94rem; color: var(--accent); }
+.essay-view h1 {
+  margin-block: 0.24em 0.48em;
+  font: 400 clamp(2.45rem, 6vw, 4.3rem)/1.05 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.doc-body {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(22px, 3vw, 36px);
+  font: 400 clamp(1.025rem, 1.4vw, 1.125rem)/1.72 var(--sans);
+  text-wrap: pretty;
+}
+.doc-body p + p { margin-top: 1.2em; }
+@supports (initial-letter: 2) {
+  .doc-body p:first-child::first-letter { initial-letter: 2; font-family: var(--serif); color: var(--accent); margin-right: 0.12em; }
+}
 .essay-nav {
   display: grid;
   gap: 22px;
@@ -43,14 +71,20 @@
 }
 .essay-nav a { display: block; text-decoration: none; }
 .essay-nav .k { display: block; margin-bottom: 5px; }
-.essay-nav .t { font: 400 1.5rem/1.17 var(--serif); }
-.essay-cta { margin-top: 32px; }
-.essay-cta p { margin-top: 0.6rem; font-size: 0.9rem; color: var(--muted); }
+.essay-nav .t { font: 400 1.55rem/1.17 var(--serif); text-wrap: pretty; }
+.essay-cta { margin-top: clamp(32px, 4vw, 56px); text-align: center; }
+.essay-cta p { margin: 0.8rem auto 0; font-size: 0.9rem; color: var(--muted); text-wrap: balance; }
 @media (min-width: 640px) {
   .essay-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
   .essay-nav .next { grid-column: 2; text-align: right; }
 }
 </style>
+<noscript>
+  <style>
+    .essay-view[hidden]:target { display: block !important; }
+    .catalog:has(~ .essay-view:target) { display: none; }
+  </style>
+</noscript>
 <!-- Reddit Pixel -->
 <script>
 !function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js?pixel_id=a2_k1x84lyjpc01",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);rdt('init','a2_k1x84lyjpc01');rdt('track', 'PageVisit');
@@ -59,14 +93,23 @@
 <!-- End Reddit Pixel -->
 </head>
 <body>
-
+<a class="skip-link" href="#catalog">Skip to content</a>
 <header class="masthead">
   <div class="wrap masthead-inner">
-    <a class="wordmark" href="index.html">Nullify <i>the</i> Preset</a>
+    <a class="wordmark" href="index.html" translate="no">Nullify <i>the</i> Preset</a>
     <nav aria-label="Primary">
-      <a class="nav-example" href="index.html#example">Example</a>
-      <a href="essays.html" aria-current="page">Essays</a>
-      <a class="nav-apply" href="index.html#apply">Free analysis <span aria-hidden="true">↓</span></a>
+      <button type="button" class="menu-button" aria-label="Menu" aria-controls="contents" aria-expanded="false" hidden><span></span></button>
+      <div id="contents" class="contents">
+        <a href="index.html#observations" class="compact-only">Common situations</a>
+        <a href="index.html#example">Example</a>
+        <a href="index.html#brief" class="compact-only">What’s in the free analysis</a>
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#advisory">Monthly advisory</a>
+        <a href="index.html#about">About Hamza</a>
+        <a href="index.html#questions" class="compact-only questions-link">Questions</a>
+        <a href="essays.html" aria-current="page">Essays</a>
+      </div>
+      <a class="nav-apply" href="index.html#apply">Free analysis <span aria-hidden="true">→</span></a>
     </nav>
   </div>
 </header>
@@ -283,10 +326,12 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <a class="wordmark" href="index.html">Nullify <i>the</i> Preset</a>
+      <a class="wordmark" href="index.html" translate="no">Nullify <i>the</i> Preset</a>
       <p>Private leadership advisory for founders and business owners</p>
     </div>
     <nav aria-label="Footer">
+      <a href="index.html#brief">What’s included</a>
+      <a href="index.html#questions">Questions</a>
       <a href="essays.html" aria-current="page">Essays</a>
       <a href="https://substack.com/@hamzapehlivanov">Substack</a>
       <a href="privacy.html">Privacy</a>
@@ -294,7 +339,7 @@
   </div>
 </footer>
 
-<script src="site.js?v=20261219"></script>
+<script src="site.js?v=round2"></script>
 <script>
   (function () {
     const catalog = document.getElementById('catalog');
@@ -324,14 +369,14 @@
 
       const cta = document.createElement('div');
       cta.className = 'essay-cta';
-      cta.innerHTML = '<a class="btn" href="index.html#apply">Request Your Free Leadership Analysis <span class="arrow" aria-hidden="true">→</span></a>' +
+      cta.innerHTML = '<a class="btn" href="index.html#apply">Request a free analysis <span class="arrow" aria-hidden="true">→</span></a>' +
         '<p>Free analysis and one follow-up exchange. Ongoing advisory is optional at $350 per month.</p>';
       el.appendChild(cta);
     }
 
-    function show() {
+    function show(focus = false) {
       const hash = window.location.hash;
-      const match = hash.startsWith('#essay-') ? document.getElementById(hash.slice(1)) : null;
+      const match = essays.find(essay => '#' + essay.id === hash);
       if (match) {
         decorate(match, essays.indexOf(match));
         catalog.hidden = true;
@@ -343,18 +388,24 @@
         essays.forEach(e => { e.hidden = true; });
         document.title = base;
       }
+      const active = match || catalog;
+      document.querySelector('.skip-link').href = '#' + active.id;
+      if (focus) {
+        active.tabIndex = -1;
+        active.focus({preventScroll: true});
+      }
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a.essay-row, a.back-to-catalog, .essay-nav a');
-      if (!a) return;
+      if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       const href = a.getAttribute('href');
       history.pushState(null, '', href === '#' ? location.pathname : href);
-      show();
+      show(true);
     });
-    window.addEventListener('popstate', show);
+    window.addEventListener('popstate', () => show(true));
     show();
   })();
 </script>

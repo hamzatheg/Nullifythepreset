@@ -3,18 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#faf9f5">
+<meta name="theme-color" content="#faf9f2">
 <title>Privacy · Nullify the Preset</title>
 <meta name="description" content="What happens to what you send through the Free Leadership Analysis form.">
-<link rel="stylesheet" href="site.css?v=20261219">
+<link rel="icon" href="images/mark.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="site.css?v=round2">
 <style>
-.privacy-page { padding-block: clamp(52px, 8vw, 108px); }
-.privacy-page > * { max-width: 39rem; margin-inline: auto; }
-.privacy-label { font: 600 0.78rem/1.5 var(--sans); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
-.privacy-page h1 { font: 400 clamp(3.2rem, 7vw, 5.5rem)/0.99 var(--serif); letter-spacing: -0.035em; margin-block: 0.25em 0.5em; text-wrap: balance; }
-.privacy-page p:not(.privacy-label) { font: 400 1.075rem/1.68 var(--sans); margin-block: 0 1.2em; }
-.privacy-page a { overflow-wrap: anywhere; }
-.return-link { display: block; margin-top: 2rem; }
+.privacy-page { max-width: 41rem; padding-block: clamp(44px, 6vw, 88px) var(--spacing); }
+.privacy-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--accent);
+  font: 600 0.75rem/1.5 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.privacy-label::before { content: ""; width: 2rem; height: 1px; background: var(--gold); }
+.privacy-page h1 {
+  margin-block: 0.24em 0.48em;
+  font: 400 clamp(2.7rem, 6vw, 4.3rem)/1.05 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.privacy-page p:not(.privacy-label) { font: 400 clamp(1.025rem, 1.4vw, 1.125rem)/1.68 var(--sans); text-wrap: pretty; }
+.privacy-page p + p { margin-top: 1em; }
+.privacy-page h1 + p, .privacy-page p:has(a) + p { border-top: 1px solid var(--line); padding-top: 1.4em; margin-top: 1.4em; }
+.privacy-page a { color: var(--accent); overflow-wrap: anywhere; }
+.return-link { display: inline-flex; gap: 0.6em; align-items: center; min-height: 44px; margin-top: 1.5rem; font-weight: 600; }
+.return-link::before { content: "←" / ""; }
 </style>
 <!-- Reddit Pixel -->
 <script>
@@ -24,19 +41,28 @@
 <!-- End Reddit Pixel -->
 </head>
 <body>
-
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap masthead-inner">
-    <a class="wordmark" href="index.html">Nullify <i>the</i> Preset</a>
+    <a class="wordmark" href="index.html" translate="no">Nullify <i>the</i> Preset</a>
     <nav aria-label="Primary">
-      <a class="nav-example" href="index.html#example">Example</a>
-      <a href="essays.html">Essays</a>
-      <a class="nav-apply" href="index.html#apply">Free analysis <span aria-hidden="true">↓</span></a>
+      <button type="button" class="menu-button" aria-label="Menu" aria-controls="contents" aria-expanded="false" hidden><span></span></button>
+      <div id="contents" class="contents">
+        <a href="index.html#observations" class="compact-only">Common situations</a>
+        <a href="index.html#example">Example</a>
+        <a href="index.html#brief" class="compact-only">What’s in the free analysis</a>
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#advisory">Monthly advisory</a>
+        <a href="index.html#about">About Hamza</a>
+        <a href="index.html#questions" class="compact-only questions-link">Questions</a>
+        <a href="essays.html">Essays</a>
+      </div>
+      <a class="nav-apply" href="index.html#apply">Free analysis <span aria-hidden="true">→</span></a>
     </nav>
   </div>
 </header>
 
-<main class="wrap privacy-page">
+<main id="main" class="wrap privacy-page">
   <p class="privacy-label">Privacy</p>
   <h1>What happens to what you send</h1>
   <p>Your request is sent to me through a third-party form service (Web3Forms).</p>
@@ -51,10 +77,12 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <a class="wordmark" href="index.html">Nullify <i>the</i> Preset</a>
+      <a class="wordmark" href="index.html" translate="no">Nullify <i>the</i> Preset</a>
       <p>Private leadership advisory for founders and business owners</p>
     </div>
     <nav aria-label="Footer">
+      <a href="index.html#brief">What’s included</a>
+      <a href="index.html#questions">Questions</a>
       <a href="essays.html">Essays</a>
       <a href="https://substack.com/@hamzapehlivanov">Substack</a>
       <a href="privacy.html" aria-current="page">Privacy</a>
@@ -62,6 +90,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=20261219"></script>
+<script src="site.js?v=round2"></script>
 </body>
 </html>
