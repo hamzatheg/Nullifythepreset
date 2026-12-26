@@ -343,15 +343,8 @@ a, button, summary, .form-check { touch-action: manipulation; -webkit-tap-highli
 .about-a { align-items: center; }
 .portrait {
   width: min(94%, 25rem);
-  aspect-ratio: 7 / 8;
   margin-inline: auto;
-  display: flex;
-  align-items: end;
-  background: #e4e6d9;
-  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
-  overflow: hidden;
 }
-.portrait img { width: 100%; }
 .about-text h2 { margin-bottom: 1.5rem; }
 .about-text .eyebrow { margin-block: 2.4rem 1.1rem; }
 .about-text h3 ~ p { margin: 0; }
