@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#faf9f2">
 <title>Essays · Nullify the Preset</title>
 <meta name="description" content="Twelve short essays on patterns that keep running after you understand them.">
-<link rel="icon" href="images/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261226">
+<link rel="icon" href="images/mark.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="site.css?v=round2">
 <style>
 .catalog { padding-block: clamp(44px, 6vw, 88px) var(--spacing); }
 .catalog > .wrap { display: grid; align-items: start; gap: clamp(32px, 5vw, 72px); }
@@ -79,6 +79,12 @@
   .essay-nav .next { grid-column: 2; text-align: right; }
 }
 </style>
+<noscript>
+  <style>
+    .essay-view[hidden]:target { display: block !important; }
+    .catalog:has(~ .essay-view:target) { display: none; }
+  </style>
+</noscript>
 <!-- Reddit Pixel -->
 <script>
 !function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js?pixel_id=a2_k1x84lyjpc01",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);rdt('init','a2_k1x84lyjpc01');rdt('track', 'PageVisit');
@@ -87,15 +93,22 @@
 <!-- End Reddit Pixel -->
 </head>
 <body>
-
+<a class="skip-link" href="#catalog">Skip to content</a>
 <header class="masthead">
   <div class="wrap masthead-inner">
-    <a class="wordmark" href="index.html">Nullify <i>the</i> Preset</a>
+    <a class="wordmark" href="index.html" translate="no">Nullify <i>the</i> Preset</a>
     <nav aria-label="Primary">
-      <a class="nav-section" href="index.html#how">How it works</a>
-      <a class="nav-section" href="index.html#advisory">Advisory</a>
-      <a class="nav-example" href="index.html#example">Example</a>
-      <a href="essays.html" aria-current="page">Essays</a>
+      <button type="button" class="menu-button" aria-label="Menu" aria-controls="contents" aria-expanded="false" hidden><span></span></button>
+      <div id="contents" class="contents">
+        <a href="index.html#observations" class="compact-only">Common situations</a>
+        <a href="index.html#example">Example</a>
+        <a href="index.html#brief" class="compact-only">What’s in the free analysis</a>
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#advisory">Monthly advisory</a>
+        <a href="index.html#about">About Hamza</a>
+        <a href="index.html#questions" class="compact-only questions-link">Questions</a>
+        <a href="essays.html" aria-current="page">Essays</a>
+      </div>
       <a class="nav-apply" href="index.html#apply">Free analysis <span aria-hidden="true">→</span></a>
     </nav>
   </div>
@@ -313,10 +326,12 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <a class="wordmark" href="index.html">Nullify <i>the</i> Preset</a>
+      <a class="wordmark" href="index.html" translate="no">Nullify <i>the</i> Preset</a>
       <p>Private leadership advisory for founders and business owners</p>
     </div>
     <nav aria-label="Footer">
+      <a href="index.html#brief">What’s included</a>
+      <a href="index.html#questions">Questions</a>
       <a href="essays.html" aria-current="page">Essays</a>
       <a href="https://substack.com/@hamzapehlivanov">Substack</a>
       <a href="privacy.html">Privacy</a>
@@ -324,7 +339,7 @@
   </div>
 </footer>
 
-<script src="site.js?v=20261226"></script>
+<script src="site.js?v=round2"></script>
 <script>
   (function () {
     const catalog = document.getElementById('catalog');
@@ -354,14 +369,14 @@
 
       const cta = document.createElement('div');
       cta.className = 'essay-cta';
-      cta.innerHTML = '<a class="btn" href="index.html#apply">Request Your Free Leadership Analysis <span class="arrow" aria-hidden="true">→</span></a>' +
+      cta.innerHTML = '<a class="btn" href="index.html#apply">Request a free analysis <span class="arrow" aria-hidden="true">→</span></a>' +
         '<p>Free analysis and one follow-up exchange. Ongoing advisory is optional at $350 per month.</p>';
       el.appendChild(cta);
     }
 
-    function show() {
+    function show(focus = false) {
       const hash = window.location.hash;
-      const match = hash.startsWith('#essay-') ? document.getElementById(hash.slice(1)) : null;
+      const match = essays.find(essay => '#' + essay.id === hash);
       if (match) {
         decorate(match, essays.indexOf(match));
         catalog.hidden = true;
@@ -373,18 +388,24 @@
         essays.forEach(e => { e.hidden = true; });
         document.title = base;
       }
+      const active = match || catalog;
+      document.querySelector('.skip-link').href = '#' + active.id;
+      if (focus) {
+        active.tabIndex = -1;
+        active.focus({preventScroll: true});
+      }
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a.essay-row, a.back-to-catalog, .essay-nav a');
-      if (!a) return;
+      if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       const href = a.getAttribute('href');
       history.pushState(null, '', href === '#' ? location.pathname : href);
-      show();
+      show(true);
     });
-    window.addEventListener('popstate', show);
+    window.addEventListener('popstate', () => show(true));
     show();
   })();
 </script>

@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#faf9f2">
 <title>Privacy · Nullify the Preset</title>
 <meta name="description" content="What happens to what you send through the Free Leadership Analysis form.">
-<link rel="icon" href="images/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261226">
+<link rel="icon" href="images/mark.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="site.css?v=round2">
 <style>
 .privacy-page { max-width: 41rem; padding-block: clamp(44px, 6vw, 88px) var(--spacing); }
 .privacy-label {
@@ -41,21 +41,28 @@
 <!-- End Reddit Pixel -->
 </head>
 <body>
-
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap masthead-inner">
-    <a class="wordmark" href="index.html">Nullify <i>the</i> Preset</a>
+    <a class="wordmark" href="index.html" translate="no">Nullify <i>the</i> Preset</a>
     <nav aria-label="Primary">
-      <a class="nav-section" href="index.html#how">How it works</a>
-      <a class="nav-section" href="index.html#advisory">Advisory</a>
-      <a class="nav-example" href="index.html#example">Example</a>
-      <a href="essays.html">Essays</a>
+      <button type="button" class="menu-button" aria-label="Menu" aria-controls="contents" aria-expanded="false" hidden><span></span></button>
+      <div id="contents" class="contents">
+        <a href="index.html#observations" class="compact-only">Common situations</a>
+        <a href="index.html#example">Example</a>
+        <a href="index.html#brief" class="compact-only">What’s in the free analysis</a>
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#advisory">Monthly advisory</a>
+        <a href="index.html#about">About Hamza</a>
+        <a href="index.html#questions" class="compact-only questions-link">Questions</a>
+        <a href="essays.html">Essays</a>
+      </div>
       <a class="nav-apply" href="index.html#apply">Free analysis <span aria-hidden="true">→</span></a>
     </nav>
   </div>
 </header>
 
-<main class="wrap privacy-page">
+<main id="main" class="wrap privacy-page">
   <p class="privacy-label">Privacy</p>
   <h1>What happens to what you send</h1>
   <p>Your request is sent to me through a third-party form service (Web3Forms).</p>
@@ -70,10 +77,12 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <a class="wordmark" href="index.html">Nullify <i>the</i> Preset</a>
+      <a class="wordmark" href="index.html" translate="no">Nullify <i>the</i> Preset</a>
       <p>Private leadership advisory for founders and business owners</p>
     </div>
     <nav aria-label="Footer">
+      <a href="index.html#brief">What’s included</a>
+      <a href="index.html#questions">Questions</a>
       <a href="essays.html">Essays</a>
       <a href="https://substack.com/@hamzapehlivanov">Substack</a>
       <a href="privacy.html" aria-current="page">Privacy</a>
@@ -81,6 +90,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=20261226"></script>
+<script src="site.js?v=round2"></script>
 </body>
 </html>
